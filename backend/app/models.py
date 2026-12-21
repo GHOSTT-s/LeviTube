@@ -283,3 +283,41 @@ class VisualCollectionResponse(BaseModel):
     assets: list[MediaAssetResponse]
     warnings: list[str] = Field(default_factory=list)
     attribution_file: str = ""
+
+
+CaptionStyle = Literal["shorts_bold", "bold_clean", "standard", "none"]
+
+
+class RenderRequest(BaseModel):
+    caption_style: CaptionStyle = "bold_clean"
+    fps: int = Field(default=30, ge=24, le=60)
+    preview_mode: bool = False
+    bg_music_path: str = Field(default="", max_length=500)
+    bg_music_volume: float = Field(default=0.15, ge=0.0, le=0.6)
+
+
+class VideoValidationInfo(BaseModel):
+    valid: bool
+    width: int
+    height: int
+    aspect_ratio: str
+    duration_sec: float
+    has_video: bool
+    has_audio: bool
+    file_size_bytes: int
+
+
+class RenderResponse(BaseModel):
+    project_id: str
+    status: str
+    preview_mode: bool
+    resolution: str
+    aspect_ratio: str
+    fps: int
+    caption_style: CaptionStyle
+    output_path: str
+    video_url: str
+    srt_path: str
+    ass_path: str
+    validation: VideoValidationInfo
+    updated_at: str

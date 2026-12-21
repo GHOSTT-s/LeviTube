@@ -226,6 +226,35 @@ export interface VisualCollection {
   attribution_file: string;
 }
 
+export type CaptionStyle = "shorts_bold" | "bold_clean" | "standard" | "none";
+
+export interface VideoValidationInfo {
+  valid: boolean;
+  width: number;
+  height: number;
+  aspect_ratio: string;
+  duration_sec: number;
+  has_video: boolean;
+  has_audio: boolean;
+  file_size_bytes: number;
+}
+
+export interface RenderData {
+  project_id: string;
+  status: string;
+  preview_mode: boolean;
+  resolution: string;
+  aspect_ratio: string;
+  fps: number;
+  caption_style: CaptionStyle;
+  output_path: string;
+  video_url: string;
+  srt_path: string;
+  ass_path: string;
+  validation: VideoValidationInfo;
+  updated_at: string;
+}
+
 declare global {
   interface Window {
     levitube?: {

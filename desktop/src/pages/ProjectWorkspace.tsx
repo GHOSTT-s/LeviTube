@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ExternalLink,
   FileText,
+  Film,
   Folder,
   Globe,
   Image as ImageIcon,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { api } from "../api/client";
 import { NarrationPanel } from "../components/NarrationPanel";
+import { ProductionPanel } from "../components/ProductionPanel";
 import { ScriptEditor } from "../components/ScriptEditor";
 import { VisualsPanel } from "../components/VisualsPanel";
 import type {
@@ -31,7 +33,7 @@ interface ProjectWorkspaceProps {
   onDeleted: (projectId: string) => void;
 }
 
-type Tab = "overview" | "research" | "script" | "narration" | "visuals";
+type Tab = "overview" | "research" | "script" | "narration" | "visuals" | "production";
 
 export function ProjectWorkspace({
   project,
@@ -205,6 +207,13 @@ export function ProjectWorkspace({
         >
           <ImageIcon size={15} />
           4. Visuals
+        </button>
+        <button
+          className={`tab-btn ${tab === "production" ? "active" : ""}`}
+          onClick={() => setTab("production")}
+        >
+          <Film size={15} />
+          5. Production
         </button>
         <button
           className={`tab-btn ${tab === "overview" ? "active" : ""}`}
@@ -489,6 +498,10 @@ export function ProjectWorkspace({
       {tab === "narration" && <NarrationPanel project={project} />}
 
       {tab === "visuals" && <VisualsPanel project={project} />}
+
+      {tab === "production" && (
+        <ProductionPanel project={project} onStatusChanged={() => void refreshProjectStatus()} />
+      )}
 
       {tab === "overview" && (
         <>

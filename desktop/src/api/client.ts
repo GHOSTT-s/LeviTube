@@ -1,4 +1,5 @@
 import type {
+  CaptionStyle,
   DashboardStats,
   HealthResponse,
   MediaAsset,
@@ -7,6 +8,7 @@ import type {
   ProductionReadiness,
   Project,
   ProjectCreateInput,
+  RenderData,
   ResearchBrief,
   ResearchProvider,
   ScriptApprovalResponse,
@@ -186,6 +188,24 @@ export const api = {
     payload: { query: string; providers: VisualProvider[]; force_graphic: boolean }
   ): Promise<MediaAsset> =>
     request<MediaAsset>(`/api/projects/${projectId}/visuals/scenes/${sceneId}/replace`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  // Phase 6: Video Production
+  getRenderStatus: (projectId: string): Promise<RenderData | null> =>
+    request<RenderData | null>(`/api/projects/${projectId}/video`),
+  renderVideo: (
+    projectId: string,
+    payload: {
+      caption_style: CaptionStyle;
+      fps: number;
+      preview_mode: boolean;
+      bg_music_path: string;
+      bg_music_volume: number;
+    }
+  ): Promise<RenderData> =>
+    request<RenderData>(`/api/projects/${projectId}/video/render`, {
       method: "POST",
       body: JSON.stringify(payload),
     }),
