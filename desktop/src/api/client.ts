@@ -2,10 +2,13 @@ import type {
   DashboardStats,
   HealthResponse,
   OllamaStatus,
+  ProductionReadiness,
   Project,
   ProjectCreateInput,
   ResearchBrief,
   ResearchProvider,
+  ScriptApprovalResponse,
+  ScriptSection,
   ScriptVersion,
   SystemSpecs,
 } from "../types";
@@ -107,4 +110,42 @@ export const api = {
     }),
   getLatestScript: (projectId: string): Promise<ScriptVersion | null> =>
     request<ScriptVersion | null>(`/api/projects/${projectId}/scripts/latest`),
+
+  // Phase 3: Script Review & Approval
+  updateScript: (
+    projectId: string,
+    scriptId: string,
+    title: string,
+    sections: ScriptSection[]
+  ): Promise<ScriptVersion> =>
+    request<ScriptVersion>(`/api/projects/${projectId}/scripts/${scriptId}`, {
+      method: "PUT",
+      body: JSON.stringify({ title, sections }),
+    }),
+  regenerateSection: (
+    projectId: string,
+    scriptId: string,
+    sectionId: string,
+    model?: string,
+    instructions = ""
+  ): Promise<ScriptVersion> =>
+    request<ScriptVersion>(
+      `/api/projects/${projectId}/scripts/${scriptId}/sections/${sectionId}/regenerate`,
+      {
+        method: "POST",
+        body: JSON.stringify({ model: model || null, instructions }),
+      }
+    ),
+  approveScript: (projectId: string, scriptId: string): Promise<ScriptApprovalResponse> =>
+    request<ScriptApprovalResponse>(
+      `/api/projects/${projectId}/scripts/${scriptId}/approve`,
+      { method: "POST" }
+    ),
+  rejectScript: (projectId: string, scriptId: string): Promise<ScriptApprovalResponse> =>
+    request<ScriptApprovalResponse>(
+      `/api/projects/${projectId}/scripts/${scriptId}/reject`,
+      { method: "POST" }
+    ),
+  getProductionReadiness: (projectId: string): Promise<ProductionReadiness> =>
+    request<ProductionReadiness>(`/api/projects/${projectId}/production/readiness`),
 };

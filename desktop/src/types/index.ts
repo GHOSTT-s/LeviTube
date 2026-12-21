@@ -151,6 +151,22 @@ export interface ScriptVersion {
   unverified_citations: string[];
 }
 
+export interface ScriptApprovalResponse {
+  project_id: string;
+  script_id: string;
+  is_approved: boolean;
+  approved_at: string | null;
+  project_status: ProjectStatus;
+}
+
+export interface ProductionReadiness {
+  project_id: string;
+  ready_for_production: boolean;
+  script_approved: boolean;
+  approved_script_id: string | null;
+  reason: string;
+}
+
 declare global {
   interface Window {
     levitube?: {

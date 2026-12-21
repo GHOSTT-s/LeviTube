@@ -178,3 +178,29 @@ class ScriptVersionResponse(BaseModel):
     approved_at: str | None = None
     created_at: str
     unverified_citations: list[str] = Field(default_factory=list)
+
+
+class ScriptUpdateRequest(BaseModel):
+    title: str = Field(..., min_length=2, max_length=240)
+    sections: list[ScriptSection] = Field(..., min_length=1)
+
+
+class SectionRegenerateRequest(BaseModel):
+    model: str | None = None
+    instructions: str = Field(default="", max_length=800)
+
+
+class ScriptApprovalResponse(BaseModel):
+    project_id: str
+    script_id: str
+    is_approved: bool
+    approved_at: str | None = None
+    project_status: ProjectStatus
+
+
+class ProductionReadinessResponse(BaseModel):
+    project_id: str
+    ready_for_production: bool
+    script_approved: bool
+    approved_script_id: str | None = None
+    reason: str

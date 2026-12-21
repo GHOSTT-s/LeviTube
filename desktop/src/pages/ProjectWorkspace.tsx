@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { api } from "../api/client";
+import { ScriptEditor } from "../components/ScriptEditor";
 import type {
   OllamaStatus,
   Project,
@@ -140,7 +141,14 @@ export function ProjectWorkspace({
     }
   };
 
-  const sourceMap = new Map((brief?.sources ?? []).map((s) => [s.id, s]));
+  const refreshProjectStatus = async () => {
+    try {
+      const updated = await api.getProject(project.id);
+      onProjectUpdated(updated);
+    } catch {
+      // ignore transient refresh failure
+    }
+  };
 
   return (
     <div>
@@ -447,74 +455,15 @@ export function ProjectWorkspace({
           </div>
 
           {script && (
-            <div className="card">
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: 12,
-                }}
-              >
-                <div>
-                  <h2 className="section-title" style={{ margin: 0 }}>
-                    {script.title}
-                  </h2>
-                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
-                    Version {script.version_number} • Model: {script.model_used} •{" "}
-                    {script.sections.length} sections •{" "}
-                    {script.is_approved ? "Approved" : "Pending review (Phase 3 editor)"}
-                  </div>
-                </div>
-              </div>
-
-              {script.unverified_citations.length > 0 && (
-                <div className="alert warn">
-                  Stripped unverified citation IDs not found in research:{" "}
-                  {script.unverified_citations.join(", ")}
-                </div>
-              )}
-
-              <div className="project-list">
-                {script.sections.map((sec) => (
-                  <div key={sec.id} className="script-section-card">
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        marginBottom: 8,
-                      }}
-                    >
-                      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                        <span className="badge shorts">{sec.kind.toUpperCase()}</span>
-                        <strong>{sec.heading}</strong>
-                      </div>
-                      <span className="badge">~{sec.estimated_duration_sec}s</span>
-                    </div>
-                    <p style={{ margin: "0 0 10px", lineHeight: 1.55, fontSize: 14 }}>
-                      {sec.narration}
-                    </p>
-                    <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>
-                      <strong>Visual cue:</strong> {sec.visual_description}
-                    </div>
-                    {sec.source_ids.length > 0 && (
-                      <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                        {sec.source_ids.map((sid) => {
-                          const src = sourceMap.get(sid);
-                          return (
-                            <span key={sid} className="badge ok" title={src?.url || sid}>
-                              {sid}
-                              {src ? `: ${src.title.slice(0, 36)}` : ""}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <ScriptEditor
+              projectId={project.id}
+              script={script}
+              sources={brief?.sources ?? []}
+              selectedModel={selectedModel}
+              ollamaAvailable={Boolean(ollama?.available && ollama.models.length > 0)}
+              onScriptChanged={(updated) => setScript(updated)}
+              onApprovalChanged={() => void refreshProjectStatus()}
+            />
           )}
         </div>
       )}
