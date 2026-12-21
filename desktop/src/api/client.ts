@@ -1,6 +1,7 @@
 import type {
   DashboardStats,
   HealthResponse,
+  MediaAsset,
   NarrationData,
   OllamaStatus,
   ProductionReadiness,
@@ -13,6 +14,8 @@ import type {
   ScriptVersion,
   SystemSpecs,
   TTSEngine,
+  VisualCollection,
+  VisualProvider,
   VoiceOption,
 } from "../types";
 
@@ -161,6 +164,28 @@ export const api = {
     payload: { voice_id: string; engine: TTSEngine; speed: number; volume: number }
   ): Promise<NarrationData> =>
     request<NarrationData>(`/api/projects/${projectId}/narration/generate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  // Phase 5: Visuals
+  listVisuals: (projectId: string): Promise<VisualCollection> =>
+    request<VisualCollection>(`/api/projects/${projectId}/visuals`),
+  sourceVisuals: (
+    projectId: string,
+    providers: VisualProvider[],
+    fallbackToGraphic = true
+  ): Promise<VisualCollection> =>
+    request<VisualCollection>(`/api/projects/${projectId}/visuals/source`, {
+      method: "POST",
+      body: JSON.stringify({ providers, fallback_to_graphic: fallbackToGraphic }),
+    }),
+  replaceSceneVisual: (
+    projectId: string,
+    sceneId: string,
+    payload: { query: string; providers: VisualProvider[]; force_graphic: boolean }
+  ): Promise<MediaAsset> =>
+    request<MediaAsset>(`/api/projects/${projectId}/visuals/scenes/${sceneId}/replace`, {
       method: "POST",
       body: JSON.stringify(payload),
     }),

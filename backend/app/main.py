@@ -12,6 +12,7 @@ from app.api.narration import router as narration_router
 from app.api.projects import router as projects_router
 from app.api.research import router as research_router
 from app.api.scripts import router as scripts_router
+from app.api.visuals import router as visuals_router
 from app.config import settings
 from app.database import init_db
 from app.logging_config import configure_logging
@@ -52,6 +53,7 @@ app.include_router(projects_router)
 app.include_router(research_router)
 app.include_router(scripts_router)
 app.include_router(narration_router)
+app.include_router(visuals_router)
 
 
 def run() -> None:

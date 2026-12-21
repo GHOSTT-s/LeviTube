@@ -5,6 +5,7 @@ import {
   FileText,
   Folder,
   Globe,
+  Image as ImageIcon,
   Mic,
   RefreshCw,
   Search,
@@ -14,6 +15,7 @@ import {
 import { api } from "../api/client";
 import { NarrationPanel } from "../components/NarrationPanel";
 import { ScriptEditor } from "../components/ScriptEditor";
+import { VisualsPanel } from "../components/VisualsPanel";
 import type {
   OllamaStatus,
   Project,
@@ -29,7 +31,7 @@ interface ProjectWorkspaceProps {
   onDeleted: (projectId: string) => void;
 }
 
-type Tab = "overview" | "research" | "script" | "narration";
+type Tab = "overview" | "research" | "script" | "narration" | "visuals";
 
 export function ProjectWorkspace({
   project,
@@ -196,6 +198,13 @@ export function ProjectWorkspace({
         >
           <Mic size={15} />
           3. Narration
+        </button>
+        <button
+          className={`tab-btn ${tab === "visuals" ? "active" : ""}`}
+          onClick={() => setTab("visuals")}
+        >
+          <ImageIcon size={15} />
+          4. Visuals
         </button>
         <button
           className={`tab-btn ${tab === "overview" ? "active" : ""}`}
@@ -478,6 +487,8 @@ export function ProjectWorkspace({
       )}
 
       {tab === "narration" && <NarrationPanel project={project} />}
+
+      {tab === "visuals" && <VisualsPanel project={project} />}
 
       {tab === "overview" && (
         <>

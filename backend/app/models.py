@@ -244,3 +244,42 @@ class NarrationResponse(BaseModel):
     file_size_bytes: int
     clips: list[SceneAudioClip] = Field(default_factory=list)
     updated_at: str
+
+
+VisualProvider = Literal["wikimedia", "openverse", "graphic"]
+
+
+class VisualSourceRequest(BaseModel):
+    providers: list[VisualProvider] = Field(default_factory=lambda: ["wikimedia", "openverse"])
+    fallback_to_graphic: bool = True
+
+
+class SceneVisualReplaceRequest(BaseModel):
+    query: str = Field(default="", max_length=200)
+    providers: list[VisualProvider] = Field(default_factory=lambda: ["wikimedia", "openverse"])
+    force_graphic: bool = False
+
+
+class MediaAssetResponse(BaseModel):
+    id: str
+    project_id: str
+    scene_id: str | None
+    scene_index: int | None = None
+    scene_heading: str = ""
+    source_provider: str
+    source_url: str
+    local_path: str
+    preview_url: str
+    media_type: Literal["image", "video", "audio", "graphic"]
+    author: str
+    license_name: str
+    license_url: str
+    attribution_text: str
+    created_at: str
+
+
+class VisualCollectionResponse(BaseModel):
+    project_id: str
+    assets: list[MediaAssetResponse]
+    warnings: list[str] = Field(default_factory=list)
+    attribution_file: str = ""

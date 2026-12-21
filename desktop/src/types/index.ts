@@ -199,6 +199,33 @@ export interface NarrationData {
   updated_at: string;
 }
 
+export type VisualProvider = "wikimedia" | "openverse" | "graphic";
+
+export interface MediaAsset {
+  id: string;
+  project_id: string;
+  scene_id: string | null;
+  scene_index: number | null;
+  scene_heading: string;
+  source_provider: string;
+  source_url: string;
+  local_path: string;
+  preview_url: string;
+  media_type: "image" | "video" | "audio" | "graphic";
+  author: string;
+  license_name: string;
+  license_url: string;
+  attribution_text: string;
+  created_at: string;
+}
+
+export interface VisualCollection {
+  project_id: string;
+  assets: MediaAsset[];
+  warnings: string[];
+  attribution_file: string;
+}
+
 declare global {
   interface Window {
     levitube?: {
