@@ -97,3 +97,84 @@ class HealthResponse(BaseModel):
     ollama_available: bool
     disk_free_gb: float
     timestamp: str
+
+
+ResearchProvider = Literal["wikipedia", "duckduckgo"]
+ReliabilityStatus = Literal["verified", "unverified", "low_reliability", "unavailable"]
+
+
+class ResearchRequest(BaseModel):
+    providers: list[ResearchProvider] = Field(default_factory=lambda: ["wikipedia", "duckduckgo"])
+    max_sources: int = Field(default=6, ge=1, le=15)
+
+
+class ResearchSourceResponse(BaseModel):
+    id: str
+    project_id: str
+    url: str
+    title: str
+    publisher: str
+    published_at: str
+    summary: str
+    raw_excerpt: str
+    attribution: str
+    license_info: str
+    reliability_status: ReliabilityStatus
+    created_at: str
+
+
+class KeyFact(BaseModel):
+    fact: str
+    source_id: str
+    source_title: str
+
+
+class ResearchBriefResponse(BaseModel):
+    project_id: str
+    topic: str
+    providers_used: list[str]
+    summary: str
+    key_facts: list[KeyFact]
+    sources: list[ResearchSourceResponse]
+    warnings: list[str]
+    generated_at: str
+
+
+class OllamaStatusResponse(BaseModel):
+    available: bool
+    base_url: str
+    models: list[str]
+    recommended_model: str | None = None
+    error: str | None = None
+
+
+ScriptSectionKind = Literal["hook", "intro", "section", "transition", "conclusion"]
+
+
+class ScriptSection(BaseModel):
+    id: str
+    kind: ScriptSectionKind
+    heading: str
+    narration: str
+    visual_description: str
+    estimated_duration_sec: int = Field(ge=1)
+    source_ids: list[str] = Field(default_factory=list)
+
+
+class ScriptGenerateRequest(BaseModel):
+    model: str | None = None
+    extra_instructions: str = Field(default="", max_length=1000)
+
+
+class ScriptVersionResponse(BaseModel):
+    id: str
+    project_id: str
+    version_number: int
+    title: str
+    sections: list[ScriptSection]
+    full_text: str
+    model_used: str
+    is_approved: bool
+    approved_at: str | None = None
+    created_at: str
+    unverified_citations: list[str] = Field(default_factory=list)

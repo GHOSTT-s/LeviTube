@@ -1,8 +1,12 @@
 import type {
   DashboardStats,
   HealthResponse,
+  OllamaStatus,
   Project,
   ProjectCreateInput,
+  ResearchBrief,
+  ResearchProvider,
+  ScriptVersion,
   SystemSpecs,
 } from "../types";
 
@@ -73,4 +77,34 @@ export const api = {
     }),
   deleteProject: (id: string): Promise<void> =>
     request<void>(`/api/projects/${id}`, { method: "DELETE" }),
+
+  // Phase 2: Research & AI
+  runResearch: (
+    projectId: string,
+    providers: ResearchProvider[],
+    maxSources = 6
+  ): Promise<ResearchBrief> =>
+    request<ResearchBrief>(`/api/projects/${projectId}/research`, {
+      method: "POST",
+      body: JSON.stringify({ providers, max_sources: maxSources }),
+    }),
+  getResearch: (projectId: string): Promise<ResearchBrief | null> =>
+    request<ResearchBrief | null>(`/api/projects/${projectId}/research`),
+  deleteSource: (projectId: string, sourceId: string): Promise<void> =>
+    request<void>(`/api/projects/${projectId}/sources/${sourceId}`, { method: "DELETE" }),
+  getOllamaStatus: (): Promise<OllamaStatus> => request<OllamaStatus>("/api/ai/status"),
+  generateScript: (
+    projectId: string,
+    model?: string,
+    extraInstructions = ""
+  ): Promise<ScriptVersion> =>
+    request<ScriptVersion>(`/api/projects/${projectId}/scripts/generate`, {
+      method: "POST",
+      body: JSON.stringify({
+        model: model || null,
+        extra_instructions: extraInstructions,
+      }),
+    }),
+  getLatestScript: (projectId: string): Promise<ScriptVersion | null> =>
+    request<ScriptVersion | null>(`/api/projects/${projectId}/scripts/latest`),
 };

@@ -144,6 +144,10 @@ export default function App() {
           <ProjectWorkspace
             project={activeProject}
             onBack={() => setView("dashboard")}
+            onProjectUpdated={(updated) => {
+              setActiveProject(updated);
+              void loadAll();
+            }}
             onDeleted={() => {
               setActiveProject(null);
               void loadAll();

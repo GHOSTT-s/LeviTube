@@ -82,6 +82,75 @@ export interface SystemSpecs {
   warnings: string[];
 }
 
+export type ResearchProvider = "wikipedia" | "duckduckgo";
+export type ReliabilityStatus = "verified" | "unverified" | "low_reliability" | "unavailable";
+
+export interface ResearchSource {
+  id: string;
+  project_id: string;
+  url: string;
+  title: string;
+  publisher: string;
+  published_at: string;
+  summary: string;
+  raw_excerpt: string;
+  attribution: string;
+  license_info: string;
+  reliability_status: ReliabilityStatus;
+  created_at: string;
+}
+
+export interface KeyFact {
+  fact: string;
+  source_id: string;
+  source_title: string;
+}
+
+export interface ResearchBrief {
+  project_id: string;
+  topic: string;
+  providers_used: string[];
+  summary: string;
+  key_facts: KeyFact[];
+  sources: ResearchSource[];
+  warnings: string[];
+  generated_at: string;
+}
+
+export interface OllamaStatus {
+  available: boolean;
+  base_url: string;
+  models: string[];
+  recommended_model: string | null;
+  error: string | null;
+}
+
+export type ScriptSectionKind = "hook" | "intro" | "section" | "transition" | "conclusion";
+
+export interface ScriptSection {
+  id: string;
+  kind: ScriptSectionKind;
+  heading: string;
+  narration: string;
+  visual_description: string;
+  estimated_duration_sec: number;
+  source_ids: string[];
+}
+
+export interface ScriptVersion {
+  id: string;
+  project_id: string;
+  version_number: number;
+  title: string;
+  sections: ScriptSection[];
+  full_text: string;
+  model_used: string;
+  is_approved: boolean;
+  approved_at: string | null;
+  created_at: string;
+  unverified_citations: string[];
+}
+
 declare global {
   interface Window {
     levitube?: {
