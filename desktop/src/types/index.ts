@@ -1,0 +1,92 @@
+export type VideoFormat = "shorts" | "long_form";
+
+export type ProjectStatus =
+  | "draft"
+  | "researching"
+  | "researched"
+  | "scripting"
+  | "script_review"
+  | "script_approved"
+  | "producing"
+  | "completed"
+  | "failed";
+
+export interface Project {
+  id: string;
+  topic: string;
+  format: VideoFormat;
+  target_duration_sec: number;
+  language: string;
+  narration_voice: string;
+  visual_style: string;
+  target_audience: string;
+  status: ProjectStatus;
+  script_approved: boolean;
+  workspace_path: string;
+  folders: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProjectCreateInput {
+  topic: string;
+  format: VideoFormat;
+  target_duration_sec: number;
+  language: string;
+  narration_voice: string;
+  visual_style: string;
+  target_audience: string;
+}
+
+export interface DashboardStats {
+  total_projects: number;
+  completed_videos: number;
+  draft_projects: number;
+  in_progress_projects: number;
+}
+
+export interface HealthResponse {
+  status: "ok" | "degraded";
+  app: string;
+  version: string;
+  database_ok: boolean;
+  ffmpeg_available: boolean;
+  ollama_available: boolean;
+  disk_free_gb: number;
+  timestamp: string;
+}
+
+export interface ModelRecommendation {
+  name: string;
+  size_hint: string;
+  min_ram_gb: number;
+  reason: string;
+}
+
+export interface SystemSpecs {
+  os: string;
+  cpu_model: string;
+  cpu_cores_logical: number;
+  ram_total_gb: number;
+  ram_available_gb: number;
+  disk_total_gb: number;
+  disk_free_gb: number;
+  gpu_detected: string;
+  dedicated_gpu: boolean;
+  ffmpeg_available: boolean;
+  ffmpeg_version: string;
+  ollama_available: boolean;
+  ollama_url: string;
+  ollama_models: string[];
+  recommended_models: ModelRecommendation[];
+  warnings: string[];
+}
+
+declare global {
+  interface Window {
+    levitube?: {
+      getConfig: () => Promise<{ platform: string; backendUrl: string; appVersion: string }>;
+      openExternal: (url: string) => Promise<void>;
+    };
+  }
+}

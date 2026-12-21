@@ -1,0 +1,9 @@
+[project]
+name = "levitube-backend"
+version = "0.1.0"
+description = "LeviTube local backend for semi-automatic faceless YouTube video generation"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

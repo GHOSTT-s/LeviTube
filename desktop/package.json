@@ -1,0 +1,29 @@
+{
+  "name": "levitube-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeviTube Electron + React + TypeScript desktop application",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "build:web": "vite build",
+    "build:electron": "tsc -p tsconfig.node.json",
+    "build": "npm run build:web && npm run build:electron",
+    "electron": "electron ."
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}
