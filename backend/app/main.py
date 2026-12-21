@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.health import router as health_router
+from app.api.narration import router as narration_router
 from app.api.projects import router as projects_router
 from app.api.research import router as research_router
 from app.api.scripts import router as scripts_router
@@ -50,6 +51,7 @@ app.include_router(health_router)
 app.include_router(projects_router)
 app.include_router(research_router)
 app.include_router(scripts_router)
+app.include_router(narration_router)
 
 
 def run() -> None:

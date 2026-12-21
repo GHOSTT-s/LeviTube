@@ -204,3 +204,43 @@ class ProductionReadinessResponse(BaseModel):
     script_approved: bool
     approved_script_id: str | None = None
     reason: str
+
+
+TTSEngine = Literal["auto", "kokoro", "piper", "windows_sapi", "espeak"]
+
+
+class VoiceOption(BaseModel):
+    id: str
+    name: str
+    engine: Literal["kokoro", "piper", "windows_sapi", "espeak"]
+    language: str
+    available: bool
+    notes: str
+
+
+class NarrationRequest(BaseModel):
+    voice_id: str = Field(default="af_heart", min_length=1, max_length=120)
+    engine: TTSEngine = "auto"
+    speed: float = Field(default=1.0, ge=0.5, le=2.0)
+    volume: float = Field(default=1.0, ge=0.2, le=2.0)
+
+
+class SceneAudioClip(BaseModel):
+    scene_index: int
+    section_name: str
+    audio_path: str
+    duration_sec: float
+
+
+class NarrationResponse(BaseModel):
+    project_id: str
+    voice_id: str
+    engine_used: str
+    speed: float
+    volume: float
+    audio_path: str
+    audio_url: str
+    duration_sec: float
+    file_size_bytes: int
+    clips: list[SceneAudioClip] = Field(default_factory=list)
+    updated_at: str

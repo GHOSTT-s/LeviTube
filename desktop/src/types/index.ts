@@ -167,6 +167,38 @@ export interface ProductionReadiness {
   reason: string;
 }
 
+export type TTSEngine = "auto" | "kokoro" | "piper" | "windows_sapi" | "espeak";
+
+export interface VoiceOption {
+  id: string;
+  name: string;
+  engine: "kokoro" | "piper" | "windows_sapi" | "espeak";
+  language: string;
+  available: boolean;
+  notes: string;
+}
+
+export interface SceneAudioClip {
+  scene_index: number;
+  section_name: string;
+  audio_path: string;
+  duration_sec: number;
+}
+
+export interface NarrationData {
+  project_id: string;
+  voice_id: string;
+  engine_used: string;
+  speed: number;
+  volume: number;
+  audio_path: string;
+  audio_url: string;
+  duration_sec: number;
+  file_size_bytes: number;
+  clips: SceneAudioClip[];
+  updated_at: string;
+}
+
 declare global {
   interface Window {
     levitube?: {

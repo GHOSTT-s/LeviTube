@@ -1,6 +1,7 @@
 import type {
   DashboardStats,
   HealthResponse,
+  NarrationData,
   OllamaStatus,
   ProductionReadiness,
   Project,
@@ -11,6 +12,8 @@ import type {
   ScriptSection,
   ScriptVersion,
   SystemSpecs,
+  TTSEngine,
+  VoiceOption,
 } from "../types";
 
 const STORAGE_KEY = "levitube_backend_url";
@@ -148,4 +151,17 @@ export const api = {
     ),
   getProductionReadiness: (projectId: string): Promise<ProductionReadiness> =>
     request<ProductionReadiness>(`/api/projects/${projectId}/production/readiness`),
+
+  // Phase 4: Narration
+  listVoices: (): Promise<VoiceOption[]> => request<VoiceOption[]>("/api/narration/voices"),
+  getNarration: (projectId: string): Promise<NarrationData | null> =>
+    request<NarrationData | null>(`/api/projects/${projectId}/narration`),
+  generateNarration: (
+    projectId: string,
+    payload: { voice_id: string; engine: TTSEngine; speed: number; volume: number }
+  ): Promise<NarrationData> =>
+    request<NarrationData>(`/api/projects/${projectId}/narration/generate`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };

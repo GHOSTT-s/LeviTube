@@ -5,12 +5,14 @@ import {
   FileText,
   Folder,
   Globe,
+  Mic,
   RefreshCw,
   Search,
   Sparkles,
   Trash2,
 } from "lucide-react";
 import { api } from "../api/client";
+import { NarrationPanel } from "../components/NarrationPanel";
 import { ScriptEditor } from "../components/ScriptEditor";
 import type {
   OllamaStatus,
@@ -27,7 +29,7 @@ interface ProjectWorkspaceProps {
   onDeleted: (projectId: string) => void;
 }
 
-type Tab = "overview" | "research" | "script";
+type Tab = "overview" | "research" | "script" | "narration";
 
 export function ProjectWorkspace({
   project,
@@ -187,6 +189,13 @@ export function ProjectWorkspace({
         >
           <FileText size={15} />
           2. Script {script ? `(v${script.version_number})` : ""}
+        </button>
+        <button
+          className={`tab-btn ${tab === "narration" ? "active" : ""}`}
+          onClick={() => setTab("narration")}
+        >
+          <Mic size={15} />
+          3. Narration
         </button>
         <button
           className={`tab-btn ${tab === "overview" ? "active" : ""}`}
@@ -467,6 +476,8 @@ export function ProjectWorkspace({
           )}
         </div>
       )}
+
+      {tab === "narration" && <NarrationPanel project={project} />}
 
       {tab === "overview" && (
         <>
